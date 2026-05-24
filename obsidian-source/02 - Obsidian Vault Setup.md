@@ -1,0 +1,187 @@
+---
+title: 02 — Obsidian Vault Setup
+type: guide
+tags:
+  - setup
+  - onboarding
+  - obsidian
+part_of: "[[MOC - Second Brain Onboarding]]"
+---
+
+# 02 — Obsidian Vault Setup
+
+> [!abstract] In one breath
+> Install Obsidian, create a small folder structure you'll actually use, agree on a frontmatter and voice convention, and add only the handful of plugins that earn their keep. You can be capturing notes in 15 minutes and refine the structure forever.
+
+← Back to [[MOC - Second Brain Onboarding]] · prev [[01 - Foundations & Philosophy]]
+
+---
+
+## Why Obsidian (and when not to)
+
+[Obsidian](https://obsidian.md) stores your notes as **plain Markdown files in a normal folder**. That single fact is why it's the recommended base:
+
+- **No lock-in** — the files are yours, readable by any editor, greppable by any tool, and (crucially) directly readable by an AI agent.
+- **Local-first** — works offline; you choose how to sync.
+- **Extensible** — plugins, themes, and a property/database layer when you want it.
+- **Free** for personal use.
+
+> [!question] Is Obsidian the right base for you?
+> - **Yes** if you want plain-text durability and an agent that can read/write your notes as files. (This whole guide assumes Obsidian.)
+> - **Consider Logseq** if you think in outlines/bullets first.
+> - **Consider Notion** if you need rich databases + real-time collaboration more than file durability — but know you're trading away easy agent access and plain-text longevity.
+
+---
+
+## Step 1 — Install and create a vault
+
+1. Download Obsidian, install, **Create new vault**.
+2. Put the vault folder somewhere your sync tool sees it (see [[07 - Sync, Devices & Maintenance]] before you pick — this decision is annoying to change later).
+3. That's it. The vault is just a folder; everything below is files inside it.
+
+---
+
+## Step 2 — Folder taxonomy
+
+> [!tip] Branch here
+> **Just starting?** Build the **3-folder minimum** and stop. **Know you're going deep** (researcher/power-user)? Skip to the **full taxonomy**.
+
+### The 3-folder minimum
+
+```
+00_Inbox/      ← capture everything here, sort later
+Notes/         ← anything you've sorted and want to keep
+Archive/       ← done / inactive; never delete, just move here
+```
+
+That's a complete second brain. Capture to `00_Inbox/`, triage into `Notes/`, retire to `Archive/`. **Do not add more folders until the absence of one causes a real "I can't find this" moment.** (Principle #2 in [[01 - Foundations & Philosophy]].)
+
+### The full taxonomy (grows over time)
+
+The reference stack uses a numbered, actionability-ordered taxonomy (a PARA descendant). Numbers force sort order and make folders unambiguous:
+
+```
+00_Scratchpad/        ← inbox / quick capture. Sort later.
+  └─ sessions/        ← AI session summaries + ad-hoc captures
+01_Projects/          ← active projects, work, research — anything with an outcome + deadline
+02_Academics/         ← current courses ONLY (finished ones → Archive)
+03_Career/            ← longer-horizon: mentors, goals, applications
+04_Identity/          ← reflections, journal, interests — the "who am I / why" layer
+  ├─ Journal/YYYY/MM/ ← your raw voice. AI NEVER edits this.
+  └─ Reflections/     ← curated, sparse, topical writing
+05_Portfolio/         ← finished, presentable artifacts
+06_Archive/           ← completed work, year/period-keyed. Never delete.
+  └─ Daily Notes/     ← operational daily + weekly notes
+Sensitive/            ← credentials only; kept out of the link graph
+Setup/                ← how the system itself is built (this folder lives here)
+```
+
+Key ideas you can steal even at small scale:
+- **Number folders** so order is deliberate, not alphabetical.
+- **Separate "active" from "archived"** — current courses vs finished, active projects vs done. Archived ≠ deleted.
+- **Give identity/reflection its own home.** The "why" layer is what makes the system *yours*, not just a task pile. (See [[06 - ADHD Empowerment System]] for why this anchors motivation.)
+- **Quarantine secrets.** Credentials go in a folder excluded from search/graph and never touched by the agent.
+
+---
+
+## Step 3 — Frontmatter & the voice convention
+
+Every note can carry YAML **properties** (frontmatter) at the top:
+
+```yaml
+---
+title: My Note
+created: 2026-05-23
+tags:
+  - project
+status: active
+voice: ai-mixed
+---
+```
+
+Two conventions to adopt **before** you let an agent write (retrofitting is painful):
+
+1. **A `status` you actually filter on** — e.g. `active | someday | done`. This powers dashboards later (see Bases below).
+2. **A `voice` field** — the load-bearing one from [[01 - Foundations & Philosophy]]:
+
+| `voice:` value | Means |
+|---|---|
+| `raw` | Your unedited words. AI must never modify. |
+| `ai-cleaned` | AI tidied your raw text (original preserved above it). |
+| `ai-mixed` | You and AI co-wrote. |
+| `ai-generated` | AI wrote it; you reviewed. |
+
+At the section level, use callouts so authorship is visible inline:
+
+```markdown
+> [!raw]
+> Your exact words, transcribed from a voice memo.
+
+> [!ai]
+> The agent's summary or draft, clearly marked as not-you.
+```
+
+> [!warning] The one rule that protects everything
+> AI-cleaned text goes **below** the original, never over it. The raw layer is sacred. Decide this now.
+
+---
+
+## Step 4 — The periodic-note rhythm
+
+A second brain only surfaces deadlines if you give it a daily heartbeat. The stack runs a **three-layer periodic model** (concept introduced in [[01 - Foundations & Philosophy]], automated in [[05 - Skills & Automation]]):
+
+- **Operational daily note** (`06_Archive/Daily Notes/YYYY/MM/YYYY-MM-DD.md`) — AI-assisted morning briefing: today's calendar, open tasks, top 3 priorities.
+- **Weekly review** (`.../weekly/YYYY-Www.md`, ISO week) — wins, lessons, next week's plan.
+- **Journal** (`04_Identity/Journal/...`) — your raw voice, separate, AI-untouched.
+
+Start manual (a daily note template you fill in). Automate it once the agent layer is in place.
+
+---
+
+## Step 5 — Plugins (only what earns its keep)
+
+Obsidian works great with **zero** community plugins. Add these only as the need appears:
+
+| Plugin | Job | Add when… |
+|---|---|---|
+| **Notebook Navigator** | A cleaner, calendar-aware file explorer; resolves daily notes by date | your daily-note folder gets deep |
+| **Bases** *(core)* | Database-style table/card views over frontmatter — the dashboard layer | you want "all active projects sorted by deadline" |
+| **A sync solution** | Cross-device (see [[07 - Sync, Devices & Maintenance]]) | you use more than one device |
+| **A minimal theme** | Readability; some themes style Dataview/list tables as cards | the default feels cramped |
+
+> [!tip] Plugin discipline
+> Every plugin is a dependency that can break on update and adds cognitive load. The litmus test from [[01 - Foundations & Philosophy]] applies: does it make capture / triage / retrieve / reflect *easier*? If not, don't install it. A common trap is installing overlapping plugins (e.g. two database-like tools) — pick one per job.
+
+---
+
+## Step 6 — MOCs: curated retrieval
+
+Once you have more than ~50 notes, search alone starts failing you. Build **Maps of Content** — hub notes that link to everything on a topic:
+
+```markdown
+# MOC — Research
+
+## Active threads
+- [[Thread A]] — current focus
+- [[Thread B]]
+
+## Background
+- [[Foundational paper notes]]
+```
+
+At larger scale, add a **top-level routing MOC** (the stack calls it a "Constellation Map") that connects cross-folder *threads* — "how does my work on X relate to my interest in Y." This is the difference between a pile of notes and a navigable mind. The agent uses these MOCs as entry points instead of blindly searching (a rule baked into its instructions — see [[03 - The Agent Layer (Claude Code)]]).
+
+---
+
+## What "done with this doc" looks like
+
+- [ ] Obsidian installed, vault created in a sync-aware location
+- [ ] Folders created (3-folder minimum *or* full taxonomy)
+- [ ] A `voice` + `status` frontmatter convention written down
+- [ ] (Optional) daily-note template in place
+- [ ] You've captured at least 5 real notes
+
+You now have a working second brain. To make it *act*, continue to [[03 - The Agent Layer (Claude Code)]]. To stop here for the weekend — that's a legitimate finish line.
+
+---
+← [[01 - Foundations & Philosophy]] · next → [[03 - The Agent Layer (Claude Code)]]

@@ -1,0 +1,18 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Python (build script)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Obsidian workspace state (if a vault is opened on this folder)
+.obsidian/workspace*
+.obsidian/cache
+.trash/
